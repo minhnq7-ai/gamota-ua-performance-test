@@ -1,0 +1,752 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Dynasty Origins · UA Launch Plan v3 — Gamota</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700;800&family=Be+Vietnam+Pro:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;1,400&family=Spline+Sans+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#100E13;--ink-2:#16131A;--panel:#1D1A23;--panel-2:#241F2B;
+    --line:#352E3F;--line-soft:#2A2531;
+    --cinnabar:#D2412F;--cinnabar-bright:#E8543C;--seal:#B0271F;
+    --gold:#C9A227;--gold-bright:#E0BE4E;
+    --jade:#5C9C84;--jade-bright:#7BB89E;
+    --bone:#ECE4D4;--bone-2:#C7BEAC;--muted:#8B8474;--muted-2:#6B6555;
+    --shadow:0 24px 60px -28px rgba(0,0,0,.8);--maxw:1080px;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{background:var(--ink);color:var(--bone);font-family:'Be Vietnam Pro',system-ui,sans-serif;font-weight:400;line-height:1.65;font-size:16px;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+  body::before{content:"";position:fixed;inset:0;z-index:0;pointer-events:none;background:radial-gradient(900px 500px at 80% -8%, rgba(210,65,47,.10), transparent 60%),radial-gradient(800px 500px at 0% 12%, rgba(201,162,39,.07), transparent 55%)}
+  .wrap{position:relative;z-index:1;max-width:var(--maxw);margin:0 auto;padding:0 28px}
+  .eyebrow{font-family:'Cinzel',serif;font-weight:600;letter-spacing:.32em;text-transform:uppercase;font-size:11px;color:var(--gold)}
+  h1,h2,h3,h4{line-height:1.14;font-weight:800;letter-spacing:-.01em}
+  .mono{font-family:'Spline Sans Mono',monospace;font-variant-numeric:tabular-nums}
+  .cinzel{font-family:'Cinzel',serif}
+  a{color:var(--gold-bright);text-decoration:none}
+
+  /* hero */
+  .hero{position:relative;padding:80px 0 58px;border-bottom:1px solid var(--line)}
+  .hero .banner{display:inline-flex;align-items:center;gap:14px;margin-bottom:28px}
+  .seal{width:46px;height:46px;flex:none;border-radius:6px;background:linear-gradient(150deg,var(--seal),#8a1d16);border:1px solid rgba(224,190,78,.4);display:grid;place-items:center;color:var(--gold-bright);font-family:'Cinzel',serif;font-weight:700;font-size:20px;box-shadow:inset 0 0 0 3px rgba(16,14,19,.35),0 6px 18px -8px rgba(176,39,31,.8)}
+  .hero .banner .meta{font-size:12px;color:var(--bone-2);letter-spacing:.04em}
+  .hero .banner .meta b{color:var(--bone);font-weight:600}
+  .hero h1{font-family:'Cinzel',serif;font-weight:800;font-size:clamp(42px,8vw,88px);letter-spacing:.01em;line-height:.98;color:var(--bone);text-transform:uppercase}
+  .hero h1 .red{color:var(--cinnabar-bright);display:block}
+  .hero .tagline{font-style:italic;font-weight:400;font-size:clamp(17px,2.3vw,23px);color:var(--gold-bright);margin-top:20px}
+  .hero .lede{max-width:700px;margin-top:18px;color:var(--bone-2);font-size:16.5px}
+  .hero .lede b{color:var(--bone);font-weight:600}
+  .objgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:38px}
+  .obj{background:linear-gradient(180deg,var(--panel),var(--ink-2));border:1px solid var(--line);border-radius:12px;padding:20px 18px;position:relative;overflow:hidden}
+  .obj::before{content:"";position:absolute;left:0;top:0;bottom:0;width:3px;background:var(--cinnabar)}
+  .obj .k{font-family:'Cinzel';font-size:10px;letter-spacing:.2em;color:var(--muted);text-transform:uppercase}
+  .obj .v{font-family:'Spline Sans Mono';font-weight:600;font-size:32px;color:var(--bone);margin-top:6px;line-height:1}
+  .obj .v small{font-size:15px;color:var(--gold)}
+  .obj .d{font-size:12px;color:var(--bone-2);margin-top:7px}
+
+  section{padding:70px 0;border-bottom:1px solid var(--line-soft);position:relative}
+  .chap-head{display:flex;align-items:flex-start;gap:20px;margin-bottom:12px}
+  .chap-num{font-family:'Cinzel';font-weight:700;font-size:12.5px;letter-spacing:.16em;color:var(--ink);background:var(--gold);padding:7px 12px;border-radius:5px;flex:none;margin-top:6px;box-shadow:0 4px 14px -6px rgba(201,162,39,.7)}
+  .chap-head .t .eyebrow{margin-bottom:8px;display:block}
+  .chap-head h2{font-size:clamp(25px,3.8vw,38px);color:var(--bone)}
+  .chap-head h2 em{color:var(--cinnabar-bright);font-style:normal}
+  .intro{max-width:770px;color:var(--bone-2);font-size:16px;margin:16px 0 8px}
+  .intro b{color:var(--bone);font-weight:600}
+  h3.sub{font-size:13px;font-family:'Cinzel';letter-spacing:.15em;text-transform:uppercase;color:var(--gold);margin:40px 0 15px;padding-bottom:10px;border-bottom:1px solid var(--line);display:flex;align-items:center;gap:10px}
+  h3.sub .dot{width:7px;height:7px;background:var(--cinnabar);transform:rotate(45deg);flex:none}
+  p{margin:0 0 13px;color:var(--bone-2)}
+  p b,li b{color:var(--bone);font-weight:600}
+
+  /* process flow strip */
+  .flow{display:flex;flex-wrap:wrap;gap:8px;margin:20px 0 6px;align-items:stretch}
+  .flow .step{flex:1;min-width:130px;background:linear-gradient(180deg,var(--panel),var(--ink-2));border:1px solid var(--line);border-radius:10px;padding:14px 14px;position:relative}
+  .flow .step .n{font-family:'Cinzel';font-size:10px;color:var(--cinnabar-bright);letter-spacing:.1em}
+  .flow .step .h{font-weight:700;color:var(--bone);font-size:14px;margin-top:3px}
+  .flow .step .s{font-size:11.5px;color:var(--muted);margin-top:4px;line-height:1.4}
+  .flow .step::after{content:"›";position:absolute;right:-11px;top:50%;transform:translateY(-50%);color:var(--gold);font-size:20px;z-index:2}
+  .flow .step:last-child::after{display:none}
+
+  /* tables */
+  .tbl-wrap{overflow-x:auto;border:1px solid var(--line);border-radius:12px;background:var(--ink-2);box-shadow:var(--shadow)}
+  table{border-collapse:collapse;width:100%;min-width:640px;font-size:13px}
+  th,td{padding:11px 13px;text-align:left;border-bottom:1px solid var(--line-soft);white-space:nowrap;vertical-align:top}
+  thead th{font-family:'Cinzel';font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:var(--gold);background:var(--panel);position:sticky;top:0;border-bottom:1px solid var(--line)}
+  tbody tr:hover{background:rgba(210,65,47,.05)}
+  td.num,th.num{text-align:right;font-family:'Spline Sans Mono';font-variant-numeric:tabular-nums}
+  td.wrap{white-space:normal;min-width:220px;color:var(--bone-2);font-size:12.5px}
+  tr.total td{background:var(--panel-2);font-weight:700;color:var(--bone);border-top:1px solid var(--gold)}
+  .mk{font-weight:600;color:var(--bone)}
+  .pill{display:inline-block;font-size:10px;font-weight:600;padding:2px 8px;border-radius:20px;font-family:'Spline Sans Mono';letter-spacing:.02em}
+  .t1{background:rgba(210,65,47,.16);color:var(--cinnabar-bright);border:1px solid rgba(210,65,47,.4)}
+  .t2{background:rgba(201,162,39,.14);color:var(--gold-bright);border:1px solid rgba(201,162,39,.38)}
+  .t3{background:rgba(92,156,132,.14);color:var(--jade-bright);border:1px solid rgba(92,156,132,.4)}
+  .t0{background:rgba(139,132,116,.12);color:var(--muted);border:1px solid var(--line)}
+  .hi{color:var(--jade-bright);font-weight:600}.lo{color:var(--cinnabar-bright);font-weight:600}
+  .cap{font-size:12px;color:var(--muted);margin-top:10px;font-style:italic}
+  .roas-flag{display:inline-flex;align-items:center;gap:6px}
+  .roas-flag::before{content:"";width:8px;height:8px;border-radius:50%}
+  .roas-flag.ok::before{background:var(--jade-bright)}
+  .roas-flag.warn::before{background:var(--gold-bright)}
+  .roas-flag.bad::before{background:var(--cinnabar-bright)}
+
+  .grid2{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+  .grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+  .card{background:linear-gradient(180deg,var(--panel),var(--ink-2));border:1px solid var(--line);border-radius:12px;padding:20px}
+  .card h4{font-size:15.5px;color:var(--bone);margin-bottom:8px;font-weight:700;display:flex;align-items:center;gap:10px}
+  .card h4 .ix{font-family:'Cinzel';font-size:11px;color:var(--cinnabar-bright);border:1px solid var(--line);padding:3px 8px;border-radius:5px;flex:none}
+  .card p{font-size:13.5px;margin-bottom:0}
+  .card .tagrow{margin-top:13px;display:flex;flex-wrap:wrap;gap:6px}
+  .tag{font-size:11px;color:var(--bone-2);background:var(--panel-2);border:1px solid var(--line);padding:3px 9px;border-radius:5px;font-family:'Spline Sans Mono'}
+  .tag.g{color:var(--gold-bright);border-color:rgba(201,162,39,.3)}
+  .tag.r{color:var(--cinnabar-bright);border-color:rgba(210,65,47,.3)}
+  .tag.j{color:var(--jade-bright);border-color:rgba(92,156,132,.3)}
+
+  ul.clean{list-style:none;margin:0 0 13px}
+  ul.clean li{position:relative;padding-left:22px;margin-bottom:8px;color:var(--bone-2);font-size:14.5px}
+  ul.clean li::before{content:"";position:absolute;left:2px;top:9px;width:6px;height:6px;background:var(--gold);transform:rotate(45deg)}
+  ul.clean li b{color:var(--bone)}
+
+  .callout{border-left:3px solid var(--cinnabar);background:linear-gradient(90deg,rgba(210,65,47,.08),transparent);padding:17px 22px;border-radius:0 10px 10px 0;margin:22px 0}
+  .callout .lbl{font-family:'Cinzel';font-size:10px;letter-spacing:.16em;color:var(--cinnabar-bright);text-transform:uppercase}
+  .callout p{margin:6px 0 0;color:var(--bone);font-size:15px}
+  .callout.gold{border-color:var(--gold);background:linear-gradient(90deg,rgba(201,162,39,.08),transparent)}
+  .callout.gold .lbl{color:var(--gold-bright)}
+  .callout.jade{border-color:var(--jade);background:linear-gradient(90deg,rgba(92,156,132,.08),transparent)}
+  .callout.jade .lbl{color:var(--jade-bright)}
+
+  /* metric tree */
+  .tree{border:1px solid var(--line);border-radius:12px;background:var(--ink-2);padding:22px;box-shadow:var(--shadow);margin:18px 0}
+  .tree-row{display:grid;grid-template-columns:1fr;gap:10px}
+  .tree-lane{border:1px dashed var(--line);border-radius:10px;padding:14px 16px}
+  .tree-lane .lane-h{font-family:'Cinzel';font-size:11px;letter-spacing:.12em;text-transform:uppercase;margin-bottom:10px}
+  .tree-lane.cost .lane-h{color:var(--cinnabar-bright)}
+  .tree-lane.rev .lane-h{color:var(--gold-bright)}
+  .tree-lane.out .lane-h{color:var(--jade-bright)}
+  .chain{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+  .node{background:var(--panel-2);border:1px solid var(--line);border-radius:8px;padding:8px 12px;min-width:96px}
+  .node .m{font-family:'Spline Sans Mono';font-size:11px;color:var(--gold);letter-spacing:.02em}
+  .node .l{font-size:11px;color:var(--bone-2);margin-top:2px}
+  .op{color:var(--muted);font-family:'Spline Sans Mono';font-size:16px}
+  .eq{background:linear-gradient(180deg,rgba(92,156,132,.14),transparent);border-color:rgba(92,156,132,.4)}
+  .eq .m{color:var(--jade-bright)}
+
+  /* bars */
+  .bars{margin:14px 0}
+  .bar-row{display:grid;grid-template-columns:96px 1fr 82px;align-items:center;gap:12px;margin-bottom:9px}
+  .bar-row .lab{font-size:13px;color:var(--bone-2);font-weight:500}
+  .bar-track{height:13px;background:var(--panel-2);border-radius:7px;overflow:hidden;border:1px solid var(--line-soft)}
+  .bar-fill{height:100%;border-radius:7px;background:linear-gradient(90deg,var(--cinnabar),var(--cinnabar-bright))}
+  .bar-fill.g{background:linear-gradient(90deg,var(--gold),var(--gold-bright))}
+  .bar-fill.j{background:linear-gradient(90deg,var(--jade),var(--jade-bright))}
+  .bar-row .val{font-family:'Spline Sans Mono';font-size:12px;color:var(--bone);text-align:right}
+
+  /* phase */
+  .phase{display:grid;grid-template-columns:140px 1fr;border:1px solid var(--line);border-radius:12px;overflow:hidden;background:var(--ink-2)}
+  .phase .row{display:contents}
+  .phase .pl{background:var(--panel);border-bottom:1px solid var(--line-soft);border-right:1px solid var(--line);padding:16px 15px}
+  .phase .pr{border-bottom:1px solid var(--line-soft);padding:16px 18px}
+  .phase .row:last-child .pl,.phase .row:last-child .pr{border-bottom:none}
+  .phase .pl .wk{font-family:'Cinzel';font-size:11px;letter-spacing:.08em;color:var(--gold)}
+  .phase .pl .ph{font-weight:700;color:var(--bone);font-size:15px;margin-top:3px}
+  .phase .pl .bud{font-family:'Spline Sans Mono';font-size:12px;color:var(--cinnabar-bright);margin-top:8px}
+  .phase .pr .obj-line{font-size:14px;color:var(--bone);font-weight:600;margin-bottom:6px}
+  .phase .pr ul{list-style:none}
+  .phase .pr li{font-size:13px;color:var(--bone-2);padding-left:16px;position:relative;margin-bottom:4px}
+  .phase .pr li::before{content:"›";position:absolute;left:0;color:var(--gold)}
+
+  /* persona */
+  .persona{border:1px solid var(--line);border-radius:12px;padding:16px 18px;background:linear-gradient(180deg,var(--panel),var(--ink-2))}
+  .persona .pn{font-weight:700;color:var(--bone);font-size:15px;display:flex;align-items:center;gap:9px}
+  .persona .pn .em{font-size:19px}
+  .persona .drv{font-size:12.5px;color:var(--gold-bright);font-family:'Spline Sans Mono';margin:6px 0 8px}
+  .persona p{font-size:13px;margin:0}
+
+  /* creative brief */
+  .brief{border:1px solid var(--line);border-radius:12px;overflow:hidden;background:var(--ink-2);margin-bottom:16px}
+  .brief .bh{background:linear-gradient(90deg,rgba(210,65,47,.12),transparent);padding:14px 18px;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+  .brief .bh .bt{font-weight:800;color:var(--bone);font-size:16px}
+  .brief .bh .bm{font-family:'Spline Sans Mono';font-size:11px;color:var(--gold-bright)}
+  .brief .bb{padding:16px 18px;display:grid;grid-template-columns:120px 1fr;gap:0}
+  .brief .bb .k{font-family:'Cinzel';font-size:10px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);padding:8px 0;border-bottom:1px solid var(--line-soft)}
+  .brief .bb .v{font-size:13.5px;color:var(--bone-2);padding:8px 0 8px 14px;border-bottom:1px solid var(--line-soft)}
+  .brief .bb .v b{color:var(--bone)}
+  .brief .bb .k:last-of-type,.brief .bb .v:last-of-type{border-bottom:none}
+  .beat{font-family:'Spline Sans Mono';font-size:11px;color:var(--cinnabar-bright)}
+
+  /* demo creatives */
+  .demos{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin:18px 0}
+  .demo{border:1px solid var(--line);border-radius:12px;overflow:hidden;background:var(--ink-2)}
+  .demo .frame{display:block;width:100%;height:auto}
+  .demo .dc{padding:12px 14px}
+  .demo .dc .dt{font-weight:700;color:var(--bone);font-size:13.5px}
+  .demo .dc .dd{font-size:11.5px;color:var(--muted);margin-top:3px}
+  .demo .dc .df{font-family:'Spline Sans Mono';font-size:10px;color:var(--gold-bright);margin-top:6px}
+
+  .ans{display:inline-block;margin-left:12px;vertical-align:2px;font-family:'Spline Sans Mono';font-weight:500;font-size:10px;color:var(--jade-bright);border:1px solid rgba(92,156,132,.4);background:rgba(92,156,132,.1);padding:3px 10px;border-radius:20px;letter-spacing:.04em}
+  footer{padding:52px 0 76px;text-align:center}
+  footer .seal{margin:0 auto 16px}
+  .src{font-size:11px;color:var(--muted-2);font-family:'Spline Sans Mono';max-width:820px;margin:0 auto;line-height:1.7}
+
+  @media (max-width:820px){
+    .objgrid,.grid2,.grid3,.demos{grid-template-columns:1fr}
+    .phase{grid-template-columns:1fr}.phase .pl{border-right:none}
+    .flow .step::after{display:none}
+    .brief .bb{grid-template-columns:1fr}
+    .brief .bb .k{border-bottom:none;padding-bottom:0;color:var(--gold)}
+    .brief .bb .v{padding-left:0}
+    .bar-row{grid-template-columns:80px 1fr 66px}
+  }
+  @media (prefers-reduced-motion:no-preference){
+    .reveal{opacity:0;transform:translateY(16px);transition:opacity .7s ease,transform .7s ease}
+    .reveal.in{opacity:1;transform:none}
+  }
+</style>
+</head>
+<body>
+
+<!-- HERO -->
+<header class="hero">
+  <div class="wrap">
+    <div class="banner">
+      <div class="seal cinzel">参</div>
+      <div class="meta"><b>GAMOTA</b> · UA Performance — Bài test 2026 · <b>v3</b><br>Kế hoạch User Acquisition · Go-International Launch</div>
+    </div>
+    <h1>Dynasty<br><span class="red">Origins</span></h1>
+    <div class="tagline">"Tái sinh thời đại chiến thuật" — chiến dịch UA đầu tiên ra biển lớn của Gamota.</div>
+    <p class="lede">Strategy / Card-battle đề tài Tam Quốc · 100% IAP · iOS &amp; Android · Ra mắt <b>08/2026</b> tại <b>SEA (trừ VN), Hàn Quốc &amp; Nhật Bản</b>. Launch <b>thử nghiệm</b> — mục tiêu kép: đạt số &amp; rút ra <b>playbook go-global lặp lại được</b>.</p>
+    <div class="objgrid">
+      <div class="obj"><div class="k">Pre-registration</div><div class="v mono">70<small>K</small></div><div class="d">Tháng đầu — nền cho launch surge &amp; store ranking.</div></div>
+      <div class="obj"><div class="k">Installs</div><div class="v mono">300<small>K</small></div><div class="d">Paid + organic; theo dõi sâu tới NRU &amp; payer.</div></div>
+      <div class="obj"><div class="k">ROAS · D7</div><div class="v mono">45<small>%</small></div><div class="d">Suy ra từ chuỗi metric UA — ràng buộc gắt nhất.</div></div>
+    </div>
+  </div>
+</header>
+
+<!-- THESIS -->
+<section>
+  <div class="wrap">
+    <span class="eyebrow">Cách tiếp cận tổng thể</span>
+    <h2 style="font-size:clamp(25px,4vw,36px);margin:12px 0 0;color:var(--bone)">Bốn quyết định gốc</h2>
+    <p class="intro" style="margin-top:18px">Nếu sai ở đây, mọi con số phía sau đều lệch. Quyết định <b>D</b> — về đo lường — là thứ hay bị bỏ quên nhất.</p>
+    <div class="grid2" style="margin-top:22px">
+      <div class="card reveal"><h4><span class="ix">A</span>Ràng buộc thật là ROAS7, không phải tiền</h4><p>Đề cho "ngân sách vô hạn" → biến ràng buộc không còn là tiền mà là <b>ROAS7 ≥ 45%</b>. Với budget vô hạn ta luôn mua đủ 300K install, nhưng chỉ mua được ở <b>mức ROAS sinh lời</b> trong giới hạn inventory hiệu quả.</p></div>
+      <div class="card reveal"><h4><span class="ix">B</span>IP đã có PMF ở Đông Á</h4><p>Franchise gốc (<b>少年三国志 / Thiếu Niên 3Q</b>, Yoozoo) đã thành công ở TQ, Nhật, Đài, Hàn, HK. JP/KR vì thế là thị trường <b>đã chứng minh product-market-fit</b> — dù CPI cao, đây là phần thưởng giá trị nhất.</p></div>
+      <div class="card reveal"><h4><span class="ix">C</span>Một launch, hai vận tốc</h4><p>SEA = <b>phòng lab</b> (CPI rẻ, test creative nhanh, học ARPU sớm). JP/KR = <b>két bạc</b> (chỉ đổ tiền khi đã có creative-package thắng từ SEA). Xác nhận bởi chuẩn ngành: Android là R&amp;D lab, prove trước rồi mới scale iOS/JP/KR. <b>Bước 0: tech-launch PH</b> — có số retention/payer thật trước khi mở két JP/KR.</p></div>
+      <div class="card reveal"><h4><span class="ix">D</span>Đo tới NRU &amp; payer, không dừng ở install</h4><p>Install chỉ là top-line báo cáo. "Acquire user" thật đo tới <b>NRU → retention → payer</b>. Install đẹp mà D1 &lt; 40% là tiền vứt đi — không mua ROAS7 45% bằng install rác được.</p></div>
+    </div>
+    <div class="callout gold reveal"><span class="lbl">Định hướng xuyên suốt</span><p>Chiều sâu &gt; chiều rộng: <b>5 thị trường lõi</b> (JP·KR·TH·MY·SG), <b>hoãn Indonesia</b> có chủ đích, dùng <b>Philippines</b> làm lab volume. Mọi đồng chi tiêu đi qua <b>guardrail ROAS7</b>.</p></div>
+  </div>
+</section>
+
+<!-- PHẦN I -->
+<section>
+  <div class="wrap">
+    <div class="chap-head"><span class="chap-num">PHẦN I</span><div class="t"><span class="eyebrow">Cách tiếp cận &amp; chọn thị trường <span class="ans">Đề mục 1 · Chọn thị trường</span></span><h2>Hiểu game trước, chọn <em>chiến trường</em> sau</h2></div></div>
+    <p class="intro">Không nhảy thẳng vào scorecard. Quy trình phân tích đi theo <b>5 bước</b>: hiểu mechanics → soi đối thủ → đo dung lượng thị trường → nghiên cứu TA → rồi mới chấm điểm &amp; phân tầng.</p>
+
+    <div class="flow reveal">
+      <div class="step"><div class="n">01</div><div class="h">Mechanics</div><div class="s">Game LÀ gì → hệ quả cho UA</div></div>
+      <div class="step"><div class="n">02</div><div class="h">Đối thủ</div><div class="s">Ai đang thắng, quảng cáo ra sao</div></div>
+      <div class="step"><div class="n">03</div><div class="h">Dung lượng TT</div><div class="s">Quy mô · ARPU · CPI theo vùng</div></div>
+      <div class="step"><div class="n">04</div><div class="h">TA research</div><div class="s">5 chân dung người chơi</div></div>
+      <div class="step"><div class="n">05</div><div class="h">Scorecard</div><div class="s">Chấm điểm → phân tầng</div></div>
+    </div>
+
+    <h3 class="sub"><span class="dot"></span>1.1 — Mechanics teardown: game LÀ gì → nói gì với UA</h3>
+    <div class="grid2">
+      <div class="card reveal">
+        <h4>Đặc điểm sản phẩm</h4>
+        <ul class="clean" style="margin-top:6px;margin-bottom:0">
+          <li><b>Card-battle chiến thuật</b> đề tài Tam Quốc, art <b>anime/manga trẻ trung</b> (không realistic như SLG hardcore).</li>
+          <li><b>USP: cơ chế Ban-Pick</b> (cấm-chọn kiểu MOBA) — điểm khác biệt lớn nhất, "thắng bằng cái đầu".</li>
+          <li>Bán tự động, tactical; hệ danh tướng đa dạng chia phe; PvE → PvP → liên server.</li>
+          <li><b>100% IAP</b> → monetize theo mô hình <b>whale-driven</b>: một % nhỏ chi rất lớn.</li>
+        </ul>
+      </div>
+      <div class="card reveal">
+        <h4>Hệ quả cho chiến lược UA</h4>
+        <ul class="clean" style="margin-top:6px;margin-bottom:0">
+          <li>Mid-core → <b>CPI cao, cần cohort chất</b>, không đua install rẻ vô tội vạ.</li>
+          <li>100% IAP + whale → ROAS phụ thuộc <b>paying rate × ARPPU</b>, không phải volume thô.</li>
+          <li>Ban-Pick &amp; danh tướng = <b>hai wedge creative</b> mạnh nhất (skill + collection).</li>
+          <li>Anime + đề tài Tam Quốc → khớp mạnh <b>JP/KR</b> &amp; cộng đồng Hoa kiều SEA.</li>
+        </ul>
+      </div>
+    </div>
+
+    <h3 class="sub"><span class="dot"></span>1.2 — Competitor landscape (recon thật)</h3>
+    <p class="intro">Game nằm ở khoảng giữa: nhẹ hơn SLG hardcore (三國志·戦略版), sâu hơn idle (放置少女). Điểm nóng: <b>positioning "anti-P2W / công bằng" đã bị đối thủ chiếm</b> — nên wedge thật của mình là <b>Ban-Pick</b>, không phải khẩu hiệu "game không tướng phế".</p>
+    <div class="tbl-wrap reveal">
+      <table>
+        <thead><tr><th>Đối thủ</th><th>Loại</th><th>Thị trường mạnh</th><th class="wrap">Positioning &amp; creative</th></tr></thead>
+        <tbody>
+          <tr><td class="mk">三國志·戦略版<br><span class="src">RTK Tactics (Alibaba)</span></td><td>SLG realistic</td><td>JP · TW</td><td class="wrap">$1B+. Chiến thuật lịch sử "thật", đồ hoạ realistic, cinematic đại chiến. Whale rất nặng.</td></tr>
+          <tr><td class="mk">放置少女<br><span class="src">Houchi Shoujo</span></td><td>Idle 3K</td><td>JP</td><td class="wrap">Idle + art waifu anime gợi cảm, gacha. Nhàn, casual — đối nghịch với "chiều sâu" của mình.</td></tr>
+          <tr><td class="mk">三國志王戰<br><span class="src">RTK: King of War (BBGame)</span></td><td>SLG</td><td>TW · SEA</td><td class="wrap"><b>Đã chiếm angle anti-P2W:</b> "no locked generals, no resets, doesn't sell stats, fairest SLG". Cảnh báo: đừng đấu trực diện khẩu hiệu này.</td></tr>
+          <tr><td class="mk">信長の野望 覇道<br><span class="src">Koei Tecmo</span></td><td>SLG Sengoku</td><td>JP</td><td class="wrap">Di sản Koei, chuẩn mực chất lượng JP. Nhắc nhở: bar production ở JP rất cao.</td></tr>
+          <tr><td class="mk">Rise of Kingdoms · Lords Mobile<br><span class="src">Lilith · IGG</span></td><td>4X general</td><td>SEA · global</td><td class="wrap">Ad thiên <b>cinematic + fake-ad</b>, target theo motivation (thành-trì / đại chiến / xây dựng). Retention rủi ro do lệch ad↔game.</td></tr>
+          <tr><td class="mk">少年三國志2<br><span class="src">chính franchise</span></td><td>Card-battle anime</td><td>JP · KR · TW</td><td class="wrap"><b>Anh em cùng IP</b> — tiền lệ creative &amp; PMF quý nhất để tham chiếu tone/art/hero.</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="cap">Recon từ bảng xếp hạng grossing JP/KR/TW &amp; phân tích creative ngành (RoK/Kingshot/Top War) 2025–2026. Ở bước triển khai thật sẽ pull trực tiếp Meta Ad Library + TikTok Creative Center theo từng market.</p>
+
+    <h3 class="sub"><span class="dot"></span>1.3 — Dung lượng thị trường &amp; UA economics theo vùng</h3>
+    <div class="tbl-wrap reveal">
+      <table>
+        <thead><tr><th>Vùng</th><th class="num">Quy mô / spend</th><th class="num">CPI strategy (blended)</th><th class="wrap">Ghi chú UA</th></tr></thead>
+        <tbody>
+          <tr><td class="mk">🇯🇵 Nhật</td><td class="num">#2 global · ~$13B/năm apps</td><td class="num">$8–12</td><td class="wrap">Strategy chiếm ~27% share. Khó convert impression→install nhất → set làm baseline.</td></tr>
+          <tr><td class="mk">🇰🇷 Hàn</td><td class="num">IAP ~$6B (2024)</td><td class="num">$7–9</td><td class="wrap">Premium mid-core; Android ~72% doanh thu, iOS đang tăng.</td></tr>
+          <tr><td class="mk">🇹🇭 Thái</td><td class="num">Dẫn đầu IAP SEA (~$162M/quý)</td><td class="num">$2.5–4</td><td class="wrap">Thanh toán số tốt, sẵn sàng chi. Strategy/RPG monetize mạnh.</td></tr>
+          <tr><td class="mk">🇲🇾 Malaysia</td><td class="num">Mid, Hoa kiều ~23%</td><td class="num">$2.5–4.5</td><td class="wrap">Rẻ + hiệu quả → lab học creative, port iOS sang JP.</td></tr>
+          <tr><td class="mk">🇸🇬 Singapore</td><td class="num">Nhỏ, ARPU cao nhất SEA</td><td class="num">$5–9</td><td class="wrap">Volume bé nhưng nâng blended ROAS; English dễ.</td></tr>
+          <tr><td class="mk">🇵🇭 Philippines</td><td class="num">366M download/quý</td><td class="num">$1.3–3</td><td class="wrap">Rẻ nhất + English → lab volume; ARPU thấp.</td></tr>
+          <tr><td class="mk">🇮🇩 Indonesia</td><td class="num">Lớn nhất SEA (870M dl/quý)</td><td class="num">$1–2.5</td><td class="wrap">Volume khủng nhưng đề tài Tam Quốc &amp; ARPU thấp → hoãn.</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h3 class="sub"><span class="dot"></span>1.4 — TA research: 5 chân dung → nền cho targeting &amp; creative</h3>
+    <p class="intro">"Game thủ 18–45 thích Tam Quốc" quá rộng để target. Chuẩn ngành (RoK): không target "strategy gamer" chung chung mà theo <b>động cơ</b>. Chia TA thành 5 persona — dùng lại nguyên vẹn ở Phần IV.</p>
+    <div class="grid3">
+      <div class="persona reveal"><div class="pn"><span class="em">🃏</span>Nhà sưu tầm</div><div class="drv">Drive: collection · hero fantasy</div><p>Mê sở hữu &amp; nâng cấp danh tướng. Ăn creative showcase tướng, gacha, art đẹp.</p></div>
+      <div class="persona reveal"><div class="pn"><span class="em">♟️</span>Chiến lược gia</div><div class="drv">Drive: mastery · outsmart</div><p>Thích tính toán, khắc chế. Là đối tượng lõi của <b>Ban-Pick</b> — "thắng bằng đầu".</p></div>
+      <div class="persona reveal"><div class="pn"><span class="em">⚔️</span>Kẻ mê đại chiến</div><div class="drv">Drive: spectacle · power</div><p>Thích hoành tráng, vạn quân, cháy nổ. Ăn cinematic — mạnh ở JP/KR.</p></div>
+      <div class="persona reveal"><div class="pn"><span class="em">🏮</span>Người hoài niệm</div><div class="drv">Drive: nostalgia · culture</div><p>Fan Tam Quốc sẵn (Sangokushi/Samkok/สามก๊ก). Ăn angle văn hoá &amp; điển tích.</p></div>
+      <div class="persona reveal"><div class="pn"><span class="em">🏆</span>Kẻ cạnh tranh</div><div class="drv">Drive: competition · rank</div><p>Sống vì PvP, bang hội, leo hạng. Mạnh ở late-funnel &amp; retargeting nạp.</p></div>
+      <div class="persona reveal" style="border-style:dashed;background:none"><div class="pn"><span class="em">🎯</span>Cách dùng</div><div class="drv">creative = targeting</div><p>Hậu-ATT: không nhắm chính xác được → để <b>creative tự lọc</b> đúng persona (self-selection).</p></div>
+    </div>
+
+    <h3 class="sub"><span class="dot"></span>1.5 — Scorecard &amp; phân tầng</h3>
+    <div class="tbl-wrap reveal">
+      <table>
+        <thead><tr><th>Thị trường</th><th class="num">① Đề tài<br>25%</th><th class="num">② Monet<br>25%</th><th class="num">③ Quy mô<br>20%</th><th class="num">④ UA eff<br>15%</th><th class="num">⑤ C.tranh<br>10%</th><th class="num">⑥ Vận hành<br>5%</th><th class="num">Điểm</th><th>Tầng</th></tr></thead>
+        <tbody>
+          <tr><td class="mk">🇯🇵 Nhật</td><td class="num hi">5.0</td><td class="num hi">5.0</td><td class="num">4.0</td><td class="num lo">2.0</td><td class="num lo">2.0</td><td class="num">3.0</td><td class="num mk">3.95</td><td><span class="pill t1">T1 · Value</span></td></tr>
+          <tr><td class="mk">🇰🇷 Hàn</td><td class="num hi">5.0</td><td class="num hi">5.0</td><td class="num">3.5</td><td class="num lo">2.0</td><td class="num">3.0</td><td class="num">3.0</td><td class="num mk">3.95</td><td><span class="pill t1">T1 · Value</span></td></tr>
+          <tr><td class="mk">🇹🇭 Thái</td><td class="num">3.5</td><td class="num hi">4.0</td><td class="num hi">4.0</td><td class="num hi">4.0</td><td class="num">3.0</td><td class="num">3.0</td><td class="num mk">3.73</td><td><span class="pill t2">T2 · Backbone</span></td></tr>
+          <tr><td class="mk">🇲🇾 Malaysia</td><td class="num hi">4.0</td><td class="num">3.5</td><td class="num">3.0</td><td class="num hi">4.5</td><td class="num">3.0</td><td class="num hi">4.0</td><td class="num mk">3.65</td><td><span class="pill t2">T2 · Lab+Value</span></td></tr>
+          <tr><td class="mk">🇸🇬 Singapore</td><td class="num hi">4.0</td><td class="num hi">5.0</td><td class="num lo">2.0</td><td class="num">3.0</td><td class="num">3.0</td><td class="num hi">4.5</td><td class="num mk">3.63</td><td><span class="pill t2">T2 · Top-up</span></td></tr>
+          <tr><td class="mk">🇵🇭 Philippines</td><td class="num lo">2.0</td><td class="num lo">2.0</td><td class="num hi">5.0</td><td class="num hi">5.0</td><td class="num">3.0</td><td class="num hi">5.0</td><td class="num mk">3.30</td><td><span class="pill t3">T3 · Volume Lab</span></td></tr>
+          <tr><td class="mk">🇮🇩 Indonesia</td><td class="num lo">2.0</td><td class="num lo">2.0</td><td class="num hi">5.0</td><td class="num hi">5.0</td><td class="num">3.0</td><td class="num">3.0</td><td class="num mk">3.20</td><td><span class="pill t0">Hoãn · Phase 2</span></td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="callout reveal"><span class="lbl">Vì sao hoãn Indonesia — thị trường SEA lớn nhất?</span><p><b>(1)</b> đề tài Tam Quốc thẩm thấu thấp · <b>(2)</b> ARPU thấp, khó tương thích ROAS7 45% · <b>(3)</b> launch thử nghiệm cần <b>chất lượng tín hiệu</b> hơn volume thô. Mở khoá ở Phase 2 <b>chỉ khi</b> creative chứng minh CVR/ARPU đủ ở PH (thị trường giá rẻ tương tự).</p></div>
+  </div>
+</section>
+
+<!-- PHẦN II — UNIT ECONOMICS -->
+<section>
+  <div class="wrap">
+    <div class="chap-head"><span class="chap-num">PHẦN II</span><div class="t"><span class="eyebrow">Breakdown KPI &amp; Mô hình UA unit-economics <span class="ans">Đề mục 1 · Breakdown KPIs</span></span><h2>ROAS7 45% không phải để "đặt" — nó <em>rơi ra</em> từ chuỗi metric</h2></div></div>
+    <p class="intro">Đây là phần lõi. Ba KPI tổng được bẻ thành cây metric UA đo được theo ngày. ROAS7 là <b>output cuối chuỗi</b>, không phải input giả định.</p>
+
+    <h3 class="sub"><span class="dot"></span>2.1 — Cây metric UA (từ chi phí → doanh thu → ROAS → payback)</h3>
+    <div class="tree reveal">
+      <div class="tree-lane cost">
+        <div class="lane-h">Nhánh chi phí — mua install</div>
+        <div class="chain">
+          <div class="node"><div class="m">CPM</div><div class="l">giá 1000 hiển thị</div></div>
+          <span class="op">×CTR→</span>
+          <div class="node"><div class="m">CPC</div><div class="l">giá mỗi click</div></div>
+          <span class="op">÷CVR→</span>
+          <div class="node"><div class="m">CPI</div><div class="l">giá mỗi install</div></div>
+          <span class="op">÷reg%→</span>
+          <div class="node"><div class="m">CP-NRU</div><div class="l">giá mỗi user thật</div></div>
+        </div>
+      </div>
+      <div class="tree-lane rev">
+        <div class="lane-h">Nhánh doanh thu — giá trị user</div>
+        <div class="chain">
+          <div class="node"><div class="m">Paying %</div><div class="l">tỉ lệ nạp (CV)</div></div>
+          <span class="op">×</span>
+          <div class="node"><div class="m">ARPPU</div><div class="l">rev/payer</div></div>
+          <span class="op">=</span>
+          <div class="node"><div class="m">ARPU</div><div class="l">rev/user cohort</div></div>
+          <span class="op">→</span>
+          <div class="node"><div class="m">Rev D0/1/7</div><div class="l">doanh thu cohort theo mốc</div></div>
+        </div>
+      </div>
+      <div class="tree-lane out">
+        <div class="lane-h">Output — ROAS &amp; payback</div>
+        <div class="chain">
+          <div class="node eq"><div class="m">ROAS_Dx = Rev_Dx ÷ Spend</div><div class="l">→ ROAS7 = ARPU_D7 ÷ CPI</div></div>
+          <span class="op">→</span>
+          <div class="node eq"><div class="m">Payback = khi ROAS = 100%</div><div class="l">"hoàn vốn ở tháng mấy"</div></div>
+        </div>
+      </div>
+    </div>
+    <div class="callout gold reveal"><span class="lbl">Ví dụ khớp số (Thái Lan)</span><p>CPM $3.5 · CTR 1.2% → CPC $0.29 · CVR(click→install) ~10% → <b>CPI $2.8</b>. Paying% D7 ~3% × ARPPU D7 ~$47 = <b>ARPU_D7 $1.4</b>. ROAS7 = 1.4 ÷ 2.8 = <b>50%</b>. Chuỗi này áp cho từng market với hệ số riêng — ra đúng bảng allocation ở Phần III.</p></div>
+
+    <h3 class="sub"><span class="dot"></span>2.2 — Bẻ 70K Pre-registration thành sub-KPI</h3>
+    <div class="tbl-wrap reveal">
+      <table>
+        <thead><tr><th>Tầng phễu pre-reg</th><th class="num">Chỉ số / mục tiêu</th><th class="wrap">Cách track &amp; ý nghĩa</th></tr></thead>
+        <tbody>
+          <tr><td class="mk">Impression → Click</td><td class="num">CTR ≥ 1.2%</td><td class="wrap">Đo sức hút hook creative pre-launch.</td></tr>
+          <tr><td class="mk">Click → LP/store visit</td><td class="num">—</td><td class="wrap">Chất lượng landing / store listing (ASO).</td></tr>
+          <tr><td class="mk">Visit → Pre-reg</td><td class="num">Pre-reg CVR</td><td class="wrap">Sức thuyết phục của reward pre-reg + listing.</td></tr>
+          <tr><td class="mk">Tổng pre-reg</td><td class="num hi">70,000</td><td class="wrap">Cắt theo kênh (GP pre-reg / Meta→LP / TikTok / ASA pre-order) × market × OS.</td></tr>
+          <tr><td class="mk">Chi phí</td><td class="num">CPR $0.4–2.5</td><td class="wrap">Cost per pre-reg theo market (SEA rẻ, JP/KR đắt).</td></tr>
+          <tr><td class="mk">Notification opt-in</td><td class="num">theo dõi</td><td class="wrap">GP push nhắc cài lúc launch — càng cao càng chuyển hoá tốt.</td></tr>
+          <tr class="total"><td>Pre-reg → Install (launch)</td><td class="num">35–50% → 25–35K</td><td class="wrap"><b>Giá trị thật của pre-reg</b>: ~35K install giá rẻ ngay D1–D3 (kịch bản cao — cần reward mạnh + opt-in push; benchmark ngành 20–50%). Sensitivity: nếu chỉ đạt 35% (~25K) → bù ~10K install bằng ~$30K tCPI tại SEA, blended ROAS7 gần như không đổi.</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h3 class="sub"><span class="dot"></span>2.3 — 300K Installs: phễu tới NRU &amp; chia theo platform × kênh</h3>
+    <p class="intro"><b>NRU = New Registered Users</b> — nằm sau install một nấc: Install → Open → <b>Register (NRU)</b> → FTUE → Payer. Với guest-login, register rate ~90% nên NRU ≈ 270K. Install là KPI báo cáo; NRU là "user thật" ta thực sự mua.</p>
+    <div class="grid2">
+      <div class="card reveal">
+        <h4>Phễu install → payer</h4>
+        <div class="bars" style="margin-top:8px">
+          <div class="bar-row"><div class="lab">Installs</div><div class="bar-track"><div class="bar-fill" style="width:100%"></div></div><div class="val">300K</div></div>
+          <div class="bar-row"><div class="lab">NRU (~90%)</div><div class="bar-track"><div class="bar-fill g" style="width:90%"></div></div><div class="val">~270K</div></div>
+          <div class="bar-row"><div class="lab">D1 retain</div><div class="bar-track"><div class="bar-fill j" style="width:42%"></div></div><div class="val">≥40%</div></div>
+          <div class="bar-row"><div class="lab">D7 retain</div><div class="bar-track"><div class="bar-fill j" style="width:18%"></div></div><div class="val">≥18%</div></div>
+          <div class="bar-row"><div class="lab">Payer D7</div><div class="bar-track"><div class="bar-fill" style="width:3%"></div></div><div class="val">≥2.5%</div></div>
+        </div>
+        <p style="font-size:12.5px;color:var(--muted);margin-top:6px">Guard: install đẹp mà D1 &lt; 40% → dừng scale, đây là lỗi UA không "mua" được.</p>
+      </div>
+      <div class="card reveal">
+        <h4>Cắt install: nguồn</h4>
+        <div class="bars" style="margin-top:8px">
+          <div class="bar-row"><div class="lab">Paid</div><div class="bar-track"><div class="bar-fill" style="width:73%"></div></div><div class="val">220K</div></div>
+          <div class="bar-row"><div class="lab">Organic</div><div class="bar-track"><div class="bar-fill g" style="width:27%"></div></div><div class="val">~80K</div></div>
+        </div>
+        <p style="font-size:12.5px;color:var(--bone-2);margin-top:6px">Organic ~27% = featuring (Google/Apple) + ASO + k-factor PvP + pre-reg push. Không tốn UA budget nhưng phụ thuộc chất lượng paid + sản phẩm.</p>
+      </div>
+    </div>
+
+    <h3 class="sub" style="border:none;margin-bottom:8px"><span class="dot"></span>Chia 220K paid install theo kênh (+ vì sao)</h3>
+    <div class="tbl-wrap reveal">
+      <table>
+        <thead><tr><th>Kênh</th><th class="num">% paid</th><th class="num">Installs</th><th class="num">CPI blend</th><th class="num">Budget</th><th class="wrap">Vì sao tỉ trọng này</th></tr></thead>
+        <tbody>
+          <tr><td class="mk">Google App Campaigns</td><td class="num">35%</td><td class="num">77,000</td><td class="num">$3.90</td><td class="num">$300K</td><td class="wrap">Scale rộng nhất (Search+YouTube+Play+Display), chạy được cả pre-reg/install/tROAS, mọi market.</td></tr>
+          <tr><td class="mk">Meta Advantage+ App</td><td class="num">28%</td><td class="num">61,600</td><td class="num">$3.60</td><td class="num">$222K</td><td class="wrap">Reach + creative engine, mạnh SEA, AEO/VO cho value. Xương sống creative testing.</td></tr>
+          <tr><td class="mk">TikTok Ads</td><td class="num">18%</td><td class="num">39,600</td><td class="num">$2.90</td><td class="num">$115K</td><td class="wrap">Volume trẻ + UGC thắng (3–5× engagement). Cực mạnh TH/PH/MY.</td></tr>
+          <tr><td class="mk">DSP ROAS (Moloco/AppLovin/Mintegral)</td><td class="num">11%</td><td class="num">24,200</td><td class="num">$4.50</td><td class="num">$109K</td><td class="wrap">Scale mid-core theo value; Mintegral mạnh châu Á. Bơm sau khi có purchase data.</td></tr>
+          <tr><td class="mk">Apple Search Ads</td><td class="num">8%</td><td class="num">17,600</td><td class="num">$8.30</td><td class="num">$146K</td><td class="wrap">Intent iOS cao (CR search ~50–60%), value ở JP/KR/SG. Nhỏ về volume nhưng chất.</td></tr>
+          <tr class="total"><td>TỔNG</td><td class="num">100%</td><td class="num">220,000</td><td class="num">$4.05</td><td class="num">$892K</td><td class="wrap">Khớp 1:1 với bảng allocation 3.1 ($892K media install). CPI kênh = blend theo mix market của kênh đó (ASA đắt vì dồn JP/KR nhưng intent cao nhất).</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="callout jade reveal"><span class="lbl">Platform split</span><p>Blended toàn danh mục: <b>iOS ~27% (~81K)</b> · <b>Android ~73% (~219K)</b>. Logic: <b>Android = động cơ volume + R&amp;D lab</b> (tracking khoẻ hậu-ATT, test creative trước); <b>iOS = value/ROAS</b> (đắt hơn, đo qua SKAN/AAK, over-index ở JP/KR nơi user iOS nạp mạnh). iOS-winner được port nhanh sang môi trường Apple-heavy của Nhật. Quy ra tiền (paid): <b>iOS ~59K install · CPI ~$5.6 → ~$330K (37% media)</b> · <b>Android ~161K · CPI ~$3.5 → ~$562K (63%)</b> — iOS chiếm 37% ngân sách dù chỉ 27% install, đổi lại cohort ARPU cao hơn.</p></div>
+
+    <h3 class="sub"><span class="dot"></span>2.4 — ROAS7 → Payback month theo tier (trả lời "hoàn vốn ở M mấy")</h3>
+    <div class="tbl-wrap reveal">
+      <table>
+        <thead><tr><th>Market</th><th class="num">ROAS D0</th><th class="num">D1</th><th class="num">D7</th><th class="num">D30</th><th class="num">D90</th><th class="num">Payback</th></tr></thead>
+        <tbody>
+          <tr><td class="mk">🇯🇵 Japan</td><td class="num">20%</td><td class="num">32%</td><td class="num hi">50%</td><td class="num">90%</td><td class="num hi">140%</td><td class="num"><span class="roas-flag ok">~M2</span></td></tr>
+          <tr><td class="mk">🇰🇷 Korea</td><td class="num">18%</td><td class="num">30%</td><td class="num hi">50%</td><td class="num">88%</td><td class="num hi">135%</td><td class="num"><span class="roas-flag ok">~M2</span></td></tr>
+          <tr><td class="mk">🇸🇬 Singapore</td><td class="num">20%</td><td class="num">33%</td><td class="num hi">55%</td><td class="num">95%</td><td class="num hi">145%</td><td class="num"><span class="roas-flag ok">~M2</span></td></tr>
+          <tr><td class="mk">🇹🇭 Thailand</td><td class="num">18%</td><td class="num">28%</td><td class="num hi">50%</td><td class="num">85%</td><td class="num hi">120%</td><td class="num"><span class="roas-flag ok">~M2.5</span></td></tr>
+          <tr><td class="mk">🇲🇾 Malaysia</td><td class="num">17%</td><td class="num">27%</td><td class="num">47%</td><td class="num">80%</td><td class="num hi">112%</td><td class="num"><span class="roas-flag warn">~M3</span></td></tr>
+          <tr><td class="mk">🇵🇭 Philippines</td><td class="num">12%</td><td class="num">20%</td><td class="num lo">38%</td><td class="num">62%</td><td class="num lo">82%</td><td class="num"><span class="roas-flag bad">M6+ ⚠</span></td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="callout reveal"><span class="lbl">Đây là lý do MẠNH nhất để cap Philippines</span><p>PH không chỉ kéo blended ROAS7 xuống — quan trọng hơn, đường monetize thoải khiến <b>payback rơi về M6+ hoặc không bao giờ</b>. Vì thế cap PH ở mức đủ làm lab creative + góp volume, tuyệt đối không scale bằng "install rẻ". JP/KR/SG hoàn vốn ~M2 → đây mới là nơi đổ tiền khi budget vô hạn.</p></div>
+  </div>
+</section>
+
+<!-- PHẦN III — NRU STRATEGY -->
+<section>
+  <div class="wrap">
+    <div class="chap-head"><span class="chap-num">PHẦN III</span><div class="t"><span class="eyebrow">Chiến lược đẩy NRU <span class="ans">Đề mục 2 · KPI + ngân sách</span></span><h2>Điều binh: <em>quốc gia · OS · kênh · giai đoạn · loại campaign</em></h2></div></div>
+
+    <h3 class="sub"><span class="dot"></span>3.1 — Media Allocation Model theo quốc gia</h3>
+    <div class="tbl-wrap reveal">
+      <table>
+        <thead><tr><th>Market</th><th>Tier</th><th class="num">Pre-reg</th><th class="num">Pre-reg $</th><th class="num">Paid inst.</th><th class="num">CPI</th><th class="num">Install $</th><th class="num">ARPU D7</th><th class="num">D7 Rev</th><th class="num">ROAS7</th></tr></thead>
+        <tbody>
+          <tr><td class="mk">🇯🇵 Japan</td><td><span class="pill t1">T1</span></td><td class="num">8,000</td><td class="num">$20,000</td><td class="num">30,000</td><td class="num">$9.00</td><td class="num">$270,000</td><td class="num">$4.50</td><td class="num">$135,000</td><td class="num"><span class="roas-flag ok">50%</span></td></tr>
+          <tr><td class="mk">🇰🇷 Korea</td><td><span class="pill t1">T1</span></td><td class="num">8,000</td><td class="num">$16,000</td><td class="num">30,000</td><td class="num">$7.00</td><td class="num">$210,000</td><td class="num">$3.50</td><td class="num">$105,000</td><td class="num"><span class="roas-flag ok">50%</span></td></tr>
+          <tr><td class="mk">🇹🇭 Thailand</td><td><span class="pill t2">T2</span></td><td class="num">18,000</td><td class="num">$12,600</td><td class="num">55,000</td><td class="num">$2.80</td><td class="num">$154,000</td><td class="num">$1.40</td><td class="num">$77,000</td><td class="num"><span class="roas-flag ok">50%</span></td></tr>
+          <tr><td class="mk">🇲🇾 Malaysia</td><td><span class="pill t2">T2</span></td><td class="num">14,000</td><td class="num">$11,200</td><td class="num">42,000</td><td class="num">$3.00</td><td class="num">$126,000</td><td class="num">$1.40</td><td class="num">$58,800</td><td class="num"><span class="roas-flag warn">47%</span></td></tr>
+          <tr><td class="mk">🇸🇬 Singapore</td><td><span class="pill t2">T2</span></td><td class="num">2,000</td><td class="num">$2,400</td><td class="num">8,000</td><td class="num">$5.50</td><td class="num">$44,000</td><td class="num">$3.00</td><td class="num">$24,000</td><td class="num"><span class="roas-flag ok">55%</span></td></tr>
+          <tr><td class="mk">🇵🇭 Philippines</td><td><span class="pill t3">T3</span></td><td class="num">20,000</td><td class="num">$8,000</td><td class="num">55,000</td><td class="num">$1.60</td><td class="num">$88,000</td><td class="num">$0.60</td><td class="num">$33,000</td><td class="num"><span class="roas-flag bad">38%</span></td></tr>
+          <tr class="total"><td>TỔNG</td><td>—</td><td class="num">70,000</td><td class="num">$70,200</td><td class="num">220,000</td><td class="num">$4.05</td><td class="num">$892,000</td><td class="num">—</td><td class="num">$432,800</td><td class="num"><span class="roas-flag ok">48.5%</span></td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="cap">Tổng UA budget tháng 1 = install $892K + pre-reg $70K ≈ <b>$962K</b>. Blended ROAS7 <b>48.5% tính trên media install</b>; stress-test: nếu tính cả $70K pre-reg vào mẫu số → <b>45.0%</b> — vẫn chạm target, và còn chưa cộng doanh thu của ~35K install đến từ pre-reg (nằm ở bucket organic) vào tử số. PH cố tình cap 55K install.</p>
+    <div class="callout gold reveal"><span class="lbl">Insight ngân sách — vì sao ~$960K khi budget vô hạn?</span><p>Vô hạn ≠ tiêu vô hạn. Vượt ngưỡng này, CPI lạm phát do cạn inventory hiệu quả → ROAS7 thủng &amp; payback kéo dài. <b>Efficiency frontier</b> mới là trần thật. Tiền dư nên rót vào <b>creative production &amp; localization</b> — đòn bẩy hạ CPI tốt hơn mua thêm install đắt.</p></div>
+
+    <h3 class="sub"><span class="dot"></span>3.2 — Theo OS &amp; 3.3 — Theo kênh (matrix ưu tiên)</h3>
+    <div class="tbl-wrap reveal">
+      <table>
+        <thead><tr><th>Market</th><th class="num">iOS/AND</th><th class="num">Google AC</th><th class="num">Meta</th><th class="num">TikTok</th><th class="num">ASA</th><th class="num">DSP</th></tr></thead>
+        <tbody>
+          <tr><td class="mk">🇯🇵 Japan</td><td class="num">45/55</td><td class="num"><span class="pill t1">H</span></td><td class="num"><span class="pill t2">M</span></td><td class="num"><span class="pill t2">M</span></td><td class="num"><span class="pill t1">H</span></td><td class="num"><span class="pill t1">H</span></td></tr>
+          <tr><td class="mk">🇰🇷 Korea</td><td class="num">35/65</td><td class="num"><span class="pill t1">H</span></td><td class="num"><span class="pill t2">M</span></td><td class="num"><span class="pill t2">M</span></td><td class="num"><span class="pill t1">H</span></td><td class="num"><span class="pill t1">H</span></td></tr>
+          <tr><td class="mk">🇹🇭 Thailand</td><td class="num">25/75</td><td class="num"><span class="pill t1">H</span></td><td class="num"><span class="pill t1">H</span></td><td class="num"><span class="pill t1">H</span></td><td class="num"><span class="pill t2">M</span></td><td class="num"><span class="pill t2">M</span></td></tr>
+          <tr><td class="mk">🇲🇾 Malaysia</td><td class="num">25/75</td><td class="num"><span class="pill t1">H</span></td><td class="num"><span class="pill t1">H</span></td><td class="num"><span class="pill t2">M</span></td><td class="num"><span class="pill t2">M</span></td><td class="num"><span class="pill t2">M</span></td></tr>
+          <tr><td class="mk">🇸🇬 Singapore</td><td class="num">40/60</td><td class="num"><span class="pill t2">M</span></td><td class="num"><span class="pill t1">H</span></td><td class="num"><span class="pill t2">M</span></td><td class="num"><span class="pill t1">H</span></td><td class="num"><span class="pill t2">M</span></td></tr>
+          <tr><td class="mk">🇵🇭 Philippines</td><td class="num">15/85</td><td class="num"><span class="pill t1">H</span></td><td class="num"><span class="pill t1">H</span></td><td class="num"><span class="pill t1">H</span></td><td class="num"><span class="pill t0">L</span></td><td class="num"><span class="pill t2">M</span></td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="cap">iOS gánh value (bid &amp; kỳ vọng ROAS cao hơn), Android gánh volume. <span class="pill t1" style="font-size:9px">H</span> <span class="pill t2" style="font-size:9px">M</span> <span class="pill t0" style="font-size:9px">L</span> = ưu tiên ngân sách.</p>
+
+    <h3 class="sub"><span class="dot"></span>3.4 — Theo loại chiến dịch (theo phễu)</h3>
+    <div class="grid2">
+      <div class="card reveal"><h4><span class="ix">01</span>Pre-registration</h4><p>GP pre-reg AC · ASA pre-order (iOS) · Meta lead→LP · TikTok. Mục tiêu pre-reg rẻ + tín hiệu store.</p><div class="tagrow"><span class="tag g">Pre-launch</span><span class="tag">$70K</span><span class="tag j">KPI: 70K pre-reg · CPR $0.4–2.5/market</span></div></div>
+      <div class="card reveal"><h4><span class="ix">02</span>App Install / Promotion</h4><p>Google AC · Meta Advantage+ · TikTok. <b>tCPI</b>, reach rộng — cỗ máy chạm 300K.</p><div class="tagrow"><span class="tag r">W1–2</span><span class="tag">~$490K · 55% media</span><span class="tag j">KPI: CPI ≤ target/market · D1 ≥ 40%</span></div></div>
+      <div class="card reveal"><h4><span class="ix">03</span>Value / ROAS (AEO &amp; tROAS)</h4><p>Meta AEO/VO · Google tROAS · DSP value. Bật khi đủ purchase data — mua doanh thu, không mua install.</p><div class="tagrow"><span class="tag g">W2–4</span><span class="tag">~$294K · 33% media</span><span class="tag j">KPI: ROAS7 ≥ 45%/market</span></div></div>
+      <div class="card reveal"><h4><span class="ix">04</span>Retargeting (acquire-adjacent)</h4><p>Pre-reg→install · installer chưa nạp→first-purchase. Chuyển NRU thành payer, tăng ROAS7 trực tiếp.</p><div class="tagrow"><span class="tag g">W1–4</span><span class="tag">~$108K · 12% media</span><span class="tag j">KPI: install→payer CVR +20–30%</span></div></div>
+    </div>
+
+    <h3 class="sub"><span class="dot"></span>3.5 — Theo giai đoạn &amp; tuần (Launch-Month · 08/2026)</h3>
+    <div class="phase reveal">
+      <div class="row"><div class="pl"><div class="wk">PHASE −1 · T-12→T-8</div><div class="ph">Tech launch (PH)</div><div class="bud">~$15K</div></div><div class="pr"><div class="obj-line">Validate sản phẩm bằng số thật — go-international lần đầu không đoán mò</div><ul><li>Soft-launch giới hạn ở PH (rẻ, English): đo D1/D7 retention, FTUE drop-off, store CVR, tín hiệu payer đầu tiên</li><li>Gate: D1 ≥ 35–40% &amp; funnel install→NRU sạch → mới bấm pre-reg JP/KR quy mô lớn; fail → sửa product, dời lịch</li></ul></div></div>
+      <div class="row"><div class="pl"><div class="wk">PHASE 0 · T-8→T-1</div><div class="ph">Pre-launch</div><div class="bud">$70K</div></div><div class="pr"><div class="obj-line">70K pre-reg · dựng creative-package thắng ở SEA</div><ul><li>Mở GP pre-reg + ASA pre-order; ramp Meta/TikTok TH/MY/PH test hook</li><li>Port winner sang JP/KR; localize VO + tên tướng</li><li>KPI: CPR ≤ mục tiêu/market · ≥50% pre-reg ở SEA để học CVR sớm</li></ul></div></div>
+      <div class="row"><div class="pl"><div class="wk">WEEK 1 · D1–7</div><div class="ph">Launch Burst</div><div class="bud">~$357K</div></div><div class="pr"><div class="obj-line">~135K install (≈122K NRU) · chốt ROAS7 baseline</div><ul><li>Bắn push pre-reg (~35K convert), max tCPI, đẩy featuring</li><li>Gate: D1 retention ≥40% trước khi cho scale W2</li></ul></div></div>
+      <div class="row"><div class="pl"><div class="wk">WEEK 2</div><div class="ph">Scale</div><div class="bud">~$250K</div></div><div class="pr"><div class="obj-line">~75K install (≈68K NRU) · bật value signals</div><ul><li>Scale winner; mở AEO/Value khi đủ purchase data; lookalike theo payer</li></ul></div></div>
+      <div class="row"><div class="pl"><div class="wk">WEEK 3</div><div class="ph">Optimize</div><div class="bud">~$178K</div></div><div class="pr"><div class="obj-line">~55K install (≈50K NRU) · tCPI → tROAS</div><ul><li>Cắt loser; <b>cap PH</b> nếu kéo blended &lt;45%; dồn JP/KR/SG/TH; bật retargeting nạp</li></ul></div></div>
+      <div class="row"><div class="pl"><div class="wk">WEEK 4</div><div class="ph">Sustain</div><div class="bud">~$107K</div></div><div class="pr"><div class="obj-line">~35K install (≈32K NRU) · khoá hiệu quả &amp; quyết Phase 2</div><ul><li>tROAS chủ đạo; Go/No-go Indonesia; đóng gói playbook go-global</li></ul></div></div>
+    </div>
+    <div class="bars reveal" style="margin-top:18px">
+      <div class="bar-row"><div class="lab">Tech launch</div><div class="bar-track"><div class="bar-fill j" style="width:4%"></div></div><div class="val">$15K</div></div>
+      <div class="bar-row"><div class="lab">Pre-launch</div><div class="bar-track"><div class="bar-fill g" style="width:7%"></div></div><div class="val">$70K</div></div>
+      <div class="bar-row"><div class="lab">Week 1</div><div class="bar-track"><div class="bar-fill" style="width:100%"></div></div><div class="val">$357K</div></div>
+      <div class="bar-row"><div class="lab">Week 2</div><div class="bar-track"><div class="bar-fill" style="width:70%"></div></div><div class="val">$250K</div></div>
+      <div class="bar-row"><div class="lab">Week 3</div><div class="bar-track"><div class="bar-fill" style="width:50%"></div></div><div class="val">$178K</div></div>
+      <div class="bar-row"><div class="lab">Week 4</div><div class="bar-track"><div class="bar-fill" style="width:30%"></div></div><div class="val">$107K</div></div>
+    </div>
+    <p class="cap">Front-loaded: tuần launch cần burst để bắt featuring window &amp; momentum ranking; giảm dần khi chuyển sang tối ưu ROAS.</p>
+
+    <h3 class="sub"><span class="dot"></span>3.6 — Zoom Week 1: pacing install theo ngày (D1–D7)</h3>
+    <div class="bars reveal">
+      <div class="bar-row"><div class="lab">D1</div><div class="bar-track"><div class="bar-fill" style="width:100%"></div></div><div class="val">40K</div></div>
+      <div class="bar-row"><div class="lab">D2</div><div class="bar-track"><div class="bar-fill" style="width:63%"></div></div><div class="val">25K</div></div>
+      <div class="bar-row"><div class="lab">D3</div><div class="bar-track"><div class="bar-fill" style="width:50%"></div></div><div class="val">20K</div></div>
+      <div class="bar-row"><div class="lab">D4</div><div class="bar-track"><div class="bar-fill g" style="width:38%"></div></div><div class="val">15K</div></div>
+      <div class="bar-row"><div class="lab">D5</div><div class="bar-track"><div class="bar-fill g" style="width:33%"></div></div><div class="val">13K</div></div>
+      <div class="bar-row"><div class="lab">D6</div><div class="bar-track"><div class="bar-fill g" style="width:30%"></div></div><div class="val">12K</div></div>
+      <div class="bar-row"><div class="lab">D7</div><div class="bar-track"><div class="bar-fill g" style="width:25%"></div></div><div class="val">10K</div></div>
+    </div>
+    <p class="cap">Tổng W1 = 135K install (mọi nguồn). D1 spike = ~35K pre-reg convert (opt-in push + auto-install) + featuring window. Bid điều phối theo giờ vàng từng market (JP 20–24h · SEA 19–23h); review cohort D1 mỗi sáng để gate spend ngày kế tiếp.</p>
+  </div>
+</section>
+
+<!-- PHẦN IV — CONTENT DIRECTION -->
+<section>
+  <div class="wrap">
+    <div class="chap-head"><span class="chap-num">PHẦN IV</span><div class="t"><span class="eyebrow">Content Direction <span class="ans">Đề mục 3 · Định hướng ấn phẩm</span></span><h2>Creative: đi từ <em>mechanics · TA · recon đối thủ</em> → brief → demo</h2></div></div>
+
+    <h3 class="sub"><span class="dot"></span>4.1 — Teardown creative đối thủ → mình học/né gì</h3>
+    <div class="grid3">
+      <div class="card reveal"><h4 style="font-size:14px">Học ✓</h4><p><b>Motivation-based creative</b> (RoK): không target chung, làm creative riêng cho từng persona để tự lọc. <b>UGC</b> thắng 3–5× ở SEA. <b>Playable</b> vừa quảng cáo vừa research.</p></div>
+      <div class="card reveal"><h4 style="font-size:14px">Né ✗</h4><p><b>Full fake-ad</b> (Kingshot/Top War): CPI rẻ nhưng D1 retention sụp → phá ROAS7 45% của mình. <b>Cinematic thuần</b> lệch gameplay → churn. Ta cần cohort chất.</p></div>
+      <div class="card reveal"><h4 style="font-size:14px">Wedge ⚡</h4><p>Anti-P2W đã bị 三國志王戰 chiếm. Wedge thật = <b>Ban-Pick</b>: dùng chính nó làm "curiosity gap" trung thực — "Ngươi cấm tướng nào?" vừa gây tò mò vừa đúng game.</p></div>
+    </div>
+    <div class="callout jade reveal"><span class="lbl">Thesis creative</span><p>Đi <b>hybrid creative</b> (chuẩn hậu-fake-ad 2026): hook cảm xúc/kịch tính <b>NHƯNG payoff bằng gameplay thật</b>. Vừa stop-scroll vừa giữ retention — điều kiện sống còn để đạt ROAS7.</p></div>
+
+    <h3 class="sub"><span class="dot"></span>4.2 — 6 trụ creative (map thẳng 5 persona)</h3>
+    <div class="grid2">
+      <div class="card reveal"><h4><span class="ix">P1</span>Danh tướng &amp; Hero Fantasy → 🃏 Sưu tầm</h4><p>Showcase Lữ Bố · Quan Vũ · Triệu Vân · Gia Cát Lượng, art anime. "Triệu hồi huyền thoại." Localize tên tướng (JP 呂布 · KR 여포).</p><div class="tagrow"><span class="tag g">TOF</span><span class="tag r">Meta·TikTok</span></div></div>
+      <div class="card reveal"><h4><span class="ix">P2</span>Ban-Pick / Chiều sâu → ♟️ Chiến lược gia</h4><p>USP lõi. "Thắng bằng cái đầu." Cấm-chọn, khắc chế đội hình. Hook trung thực nhất &amp; khác biệt nhất.</p><div class="tagrow"><span class="tag g">MOF</span><span class="tag r">Differentiator</span></div></div>
+      <div class="card reveal"><h4><span class="ix">P3</span>Đại chiến hoành tráng → ⚔️ Mê đại chiến</h4><p>CG cinematic, vạn quân, cháy nổ. Bản premium cho JP/KR (bar production cao).</p><div class="tagrow"><span class="tag g">TOF</span><span class="tag r">JP·KR</span></div></div>
+      <div class="card reveal"><h4><span class="ix">P4</span>Gameplay &amp; Hợp kích → ♟️/🏆</h4><p>Quay gameplay thật, combo, hợp kích theo quan hệ tướng. Cho high-intent &amp; search.</p><div class="tagrow"><span class="tag g">MOF/BOF</span><span class="tag">Google·ASA</span></div></div>
+      <div class="card reveal"><h4><span class="ix">P5</span>Hoài niệm văn hoá → 🏮 Hoài niệm</h4><p>Fandom Tam Quốc sẵn có. "Tam Quốc bạn lớn lên cùng — nay tái sinh." UGC/creator.</p><div class="tagrow"><span class="tag g">TOF</span><span class="tag">JP·KR·TH·MY·SG</span></div></div>
+      <div class="card reveal"><h4><span class="ix">P6</span>Cạnh tranh &amp; PvP → 🏆 Cạnh tranh</h4><p>Bang hội, liên server, leo hạng. Mạnh late-funnel &amp; retargeting nạp.</p><div class="tagrow"><span class="tag g">BOF</span><span class="tag r">Retarget</span></div></div>
+    </div>
+
+    <h3 class="sub"><span class="dot"></span>4.3 — Brief chi tiết (3 concept sản xuất được ngay)</h3>
+
+    <div class="brief reveal">
+      <div class="bh"><div class="bt">① "Cấm hay giữ?" — The Ban-Pick Dilemma</div><div class="bm">P2 · 9:16 · TikTok/Reels · Playable</div></div>
+      <div class="bb">
+        <div class="k">Persona</div><div class="v">♟️ Chiến lược gia (+ 🏆 cạnh tranh). Market: toàn bộ, lõi ở JP/KR/TH.</div>
+        <div class="k">Insight</div><div class="v">Game thủ chiến thuật ghét thắng bằng ví, thích thắng bằng đầu. Ban-Pick là quyết định "một chạm" gây tò mò.</div>
+        <div class="k">Hook (0–3s)</div><div class="v"><b>"Đối thủ vừa cấm Lữ Bố của bạn. Giờ tính sao?"</b> — màn hình Ban-Pick, đồng hồ đếm ngược, tay do dự.</div>
+        <div class="k">Storyboard</div><div class="v"><span class="beat">0–3s</span> Ban-Pick UI + đồng hồ · <span class="beat">3–7s</span> người chơi pick counter, đội hình sáng lên khắc chế · <span class="beat">7–12s</span> combo hợp kích tiễn đối thủ · <span class="beat">12–15s</span> "Tư duy thắng lực chiến" → CTA.</div>
+        <div class="k">Visual</div><div class="v">Gameplay thật + đồ hoạ UI Ban-Pick sắc nét, không fake. Anime hero close-up ở nhịp combo.</div>
+        <div class="k">CTA</div><div class="v">"Thử ván Ban-Pick đầu tiên." Playable: cho user tự cấm 1 tướng → thấy kết quả → install.</div>
+        <div class="k">KPI kỳ vọng</div><div class="v">Hook-rate 3s ≥ 25% · CTR ≥ 1.3% · lọc user chất (D1 cao) hơn creative fake.</div>
+      </div>
+    </div>
+
+    <div class="brief reveal">
+      <div class="bh"><div class="bt">② "Danh tướng hồi sinh" — Legends Reborn</div><div class="bm">P1+P5 · 1:1 &amp; 16:9 · Meta/YouTube · CG</div></div>
+      <div class="bb">
+        <div class="k">Persona</div><div class="v">🃏 Sưu tầm + 🏮 hoài niệm. Market: JP/KR premium, cụm Hoa kiều SEA.</div>
+        <div class="k">Insight</div><div class="v">Fan Tam Quốc gắn cảm xúc với danh tướng huyền thoại — "gặp lại" họ trong art mới là điểm chạm.</div>
+        <div class="k">Hook (0–3s)</div><div class="v">Nét mực thư pháp bừng thành <b>chân dung danh tướng anime</b> đầy uy lực, hiệu ứng ấn triện đỏ.</div>
+        <div class="k">Storyboard</div><div class="v"><span class="beat">0–3s</span> thư pháp → tướng hiện · <span class="beat">3–8s</span> lần lượt Quan Vũ/Triệu Vân/Gia Cát Lượng, mỗi người 1 tuyệt kỹ · <span class="beat">8–12s</span> "Tái sinh thời đại chiến thuật" → dàn tướng + CTA.</div>
+        <div class="k">Visual</div><div class="v">Bản dựng CG cao cấp cho JP/KR; palette son-vàng-mực; tôn art anime của game.</div>
+        <div class="k">Localize</div><div class="v">Tên &amp; VO bản địa (JA/KO/TH/ZH); điển tích quen thuộc từng vùng.</div>
+        <div class="k">KPI kỳ vọng</div><div class="v">Thumb-stop cao ở JP/KR · dẫn top-funnel · nuôi lookalike payer.</div>
+      </div>
+    </div>
+
+    <div class="brief reveal">
+      <div class="bh"><div class="bt">③ "POV: Ngươi là quân sư" — UGC Warlord</div><div class="bm">P3+P6 · 9:16 · TikTok · UGC/creator</div></div>
+      <div class="bb">
+        <div class="k">Persona</div><div class="v">⚔️ mê đại chiến + 🏆 cạnh tranh. Market: TH/PH/MY (volume + rẻ).</div>
+        <div class="k">Insight</div><div class="v">SEA ăn UGC "thật", giọng người thật hơn quảng cáo bóng bẩy. Fantasy "cầm quân" chạm ego.</div>
+        <div class="k">Hook (0–3s)</div><div class="v">Creator quay dọc, mặt thật: <b>"Tôi vừa cầm 3 vạn quân úp sò cả liên server, xem nè…"</b></div>
+        <div class="k">Storyboard</div><div class="v"><span class="beat">0–3s</span> creator hook cá nhân · <span class="beat">3–9s</span> quay màn hình đại chiến liên server, react thật · <span class="beat">9–15s</span> khoe rank/loot → "Vào phe tôi" CTA.</div>
+        <div class="k">Visual</div><div class="v">Thô, native TikTok, phụ đề địa phương, trending audio; gameplay đại chiến thật làm payoff.</div>
+        <div class="k">Biến thể test</div><div class="v">3 creator × 3 hook × TH/PH/MY — chọn winner theo D7 ROAS, không chỉ CTR.</div>
+        <div class="k">KPI kỳ vọng</div><div class="v">CPI thấp nhất danh mục · nguồn học hook rẻ để port lên bản CG cho JP/KR.</div>
+      </div>
+    </div>
+
+    <h3 class="sub"><span class="dot"></span>4.4 — Demo mockup (concept, dựng SVG — art gốc, không dùng IP có bản quyền)</h3>
+    <div class="demos">
+      <div class="demo reveal">
+        <svg class="frame" viewBox="0 0 300 400" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Demo Ban-Pick 9:16">
+          <defs>
+            <linearGradient id="g1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1b0f0e"/><stop offset="1" stop-color="#0d0a0c"/></linearGradient>
+            <radialGradient id="r1" cx="50%" cy="38%" r="60%"><stop offset="0" stop-color="#3a1512"/><stop offset="1" stop-color="#0d0a0c"/></radialGradient>
+          </defs>
+          <rect width="300" height="400" fill="url(#g1)"/>
+          <rect width="300" height="400" fill="url(#r1)" opacity=".7"/>
+          <text x="150" y="42" text-anchor="middle" fill="#E0BE4E" font-family="Cinzel,serif" font-size="13" letter-spacing="3">BAN · PICK</text>
+          <!-- ban row -->
+          <g>
+            <rect x="34" y="70" width="52" height="66" rx="6" fill="#241f2b" stroke="#4a2a28"/>
+            <rect x="34" y="70" width="52" height="66" rx="6" fill="none" stroke="#D2412F" stroke-width="2"/>
+            <line x1="40" y1="76" x2="80" y2="130" stroke="#D2412F" stroke-width="3"/>
+            <text x="60" y="150" text-anchor="middle" fill="#8B8474" font-family="monospace" font-size="8">BANNED</text>
+            <rect x="124" y="70" width="52" height="66" rx="6" fill="#241f2b" stroke="#3a3440"/>
+            <text x="150" y="106" text-anchor="middle" fill="#C7BEAC" font-size="20">呂</text>
+            <rect x="214" y="70" width="52" height="66" rx="6" fill="#241f2b" stroke="#3a3440"/>
+            <text x="240" y="106" text-anchor="middle" fill="#C7BEAC" font-size="20">關</text>
+          </g>
+          <!-- timer -->
+          <circle cx="150" cy="196" r="26" fill="none" stroke="#352E3F" stroke-width="5"/>
+          <circle cx="150" cy="196" r="26" fill="none" stroke="#E8543C" stroke-width="5" stroke-dasharray="163" stroke-dashoffset="60" transform="rotate(-90 150 196)"/>
+          <text x="150" y="202" text-anchor="middle" fill="#ECE4D4" font-family="monospace" font-size="16">03</text>
+          <!-- headline -->
+          <text x="150" y="262" text-anchor="middle" fill="#ECE4D4" font-family="'Be Vietnam Pro',sans-serif" font-size="17" font-weight="800">Đối thủ vừa cấm</text>
+          <text x="150" y="286" text-anchor="middle" fill="#E8543C" font-family="'Be Vietnam Pro',sans-serif" font-size="17" font-weight="800">Lữ Bố của bạn.</text>
+          <text x="150" y="312" text-anchor="middle" fill="#C7BEAC" font-family="'Be Vietnam Pro',sans-serif" font-size="13">Giờ ngươi tính sao?</text>
+          <!-- CTA -->
+          <rect x="78" y="338" width="144" height="34" rx="17" fill="#D2412F"/>
+          <text x="150" y="360" text-anchor="middle" fill="#fff" font-family="'Be Vietnam Pro',sans-serif" font-size="13" font-weight="700">Thử ván Ban-Pick →</text>
+        </svg>
+        <div class="dc"><div class="dt">Concept ① · Ban-Pick Dilemma</div><div class="dd">Playable hook, curiosity gap trung thực.</div><div class="df">9:16 · TikTok/Reels · Persona ♟️</div></div>
+      </div>
+
+      <div class="demo reveal">
+        <svg class="frame" viewBox="0 0 300 300" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Demo Legends Reborn 1:1">
+          <defs>
+            <radialGradient id="r2" cx="50%" cy="40%" r="70%"><stop offset="0" stop-color="#2a1410"/><stop offset="1" stop-color="#0d0a0c"/></radialGradient>
+            <linearGradient id="gold" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#E0BE4E"/><stop offset="1" stop-color="#C9A227"/></linearGradient>
+          </defs>
+          <rect width="300" height="300" fill="url(#r2)"/>
+          <!-- seal stamp -->
+          <rect x="228" y="24" width="46" height="46" rx="6" fill="#B0271F" stroke="#E0BE4E" opacity=".9"/>
+          <text x="251" y="54" text-anchor="middle" fill="#E0BE4E" font-family="Cinzel" font-size="22">参</text>
+          <!-- stylized general silhouette (original) -->
+          <g transform="translate(150,150)" fill="none" stroke="url(#gold)" stroke-width="2.4">
+            <path d="M0,-64 C22,-58 30,-36 26,-14 C40,-20 44,4 30,18 C42,28 34,52 12,54 L12,74 L-12,74 L-12,54 C-34,52 -42,28 -30,18 C-44,4 -40,-20 -26,-14 C-30,-36 -22,-58 0,-64 Z"/>
+            <line x1="-40" y1="-30" x2="-64" y2="-70"/><line x1="40" y1="-30" x2="64" y2="-70"/>
+            <circle cx="0" cy="-30" r="9"/>
+          </g>
+          <text x="150" y="252" text-anchor="middle" fill="#ECE4D4" font-family="'Be Vietnam Pro',sans-serif" font-size="18" font-weight="800">Danh tướng hồi sinh</text>
+          <text x="150" y="278" text-anchor="middle" fill="#E0BE4E" font-family="'Be Vietnam Pro',sans-serif" font-size="12" font-style="italic">Tái sinh thời đại chiến thuật</text>
+        </svg>
+        <div class="dc"><div class="dt">Concept ② · Legends Reborn</div><div class="dd">Hero fantasy + hoài niệm, bản CG cao cấp.</div><div class="df">1:1 · Meta/YouTube · Persona 🃏🏮</div></div>
+      </div>
+
+      <div class="demo reveal">
+        <svg class="frame" viewBox="0 0 300 400" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Demo UGC Warlord 9:16">
+          <defs><linearGradient id="g3" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#161018"/><stop offset="1" stop-color="#0d0a0c"/></linearGradient></defs>
+          <rect width="300" height="400" fill="url(#g3)"/>
+          <!-- creator cam frame -->
+          <circle cx="52" cy="52" r="26" fill="#241f2b" stroke="#5C9C84" stroke-width="2"/>
+          <text x="52" y="59" text-anchor="middle" font-size="22">🧑</text>
+          <text x="88" y="46" fill="#7BB89E" font-family="monospace" font-size="9">LIVE · UGC</text>
+          <text x="88" y="62" fill="#C7BEAC" font-family="'Be Vietnam Pro'" font-size="10">creator_th</text>
+          <!-- battle mock -->
+          <rect x="24" y="96" width="252" height="150" rx="8" fill="#12100f" stroke="#352E3F"/>
+          <g opacity=".9">
+            <rect x="40" y="200" width="14" height="30" fill="#D2412F"/><rect x="60" y="192" width="14" height="38" fill="#C8362F"/><rect x="80" y="205" width="14" height="25" fill="#D2412F"/>
+            <rect x="210" y="196" width="14" height="34" fill="#C9A227"/><rect x="230" y="205" width="14" height="25" fill="#E0BE4E"/><rect x="190" y="202" width="14" height="28" fill="#C9A227"/>
+            <path d="M120,150 L150,120 L180,150 L150,175 Z" fill="#E8543C" opacity=".8"/>
+          </g>
+          <text x="150" y="126" text-anchor="middle" fill="#ECE4D4" font-family="monospace" font-size="10">⚔ LIÊN SERVER · 30,000 quân</text>
+          <!-- subtitle -->
+          <rect x="30" y="270" width="240" height="52" rx="8" fill="#000" opacity=".55"/>
+          <text x="150" y="292" text-anchor="middle" fill="#fff" font-family="'Be Vietnam Pro'" font-size="13" font-weight="700">"Tôi vừa úp sò cả</text>
+          <text x="150" y="312" text-anchor="middle" fill="#E0BE4E" font-family="'Be Vietnam Pro'" font-size="13" font-weight="700">liên server, xem nè…"</text>
+          <rect x="78" y="344" width="144" height="34" rx="17" fill="#5C9C84"/>
+          <text x="150" y="366" text-anchor="middle" fill="#0d0a0c" font-family="'Be Vietnam Pro'" font-size="13" font-weight="700">Vào phe tôi →</text>
+        </svg>
+        <div class="dc"><div class="dt">Concept ③ · UGC Warlord</div><div class="dd">Native TikTok, giọng thật, payoff gameplay.</div><div class="df">9:16 · TikTok · Persona ⚔️🏆</div></div>
+      </div>
+
+      <div class="demo reveal" style="grid-column:1/-1">
+        <svg class="frame" viewBox="0 0 640 200" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Demo banner ngang 1200x628">
+          <defs>
+            <linearGradient id="gb" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#1e100e"/><stop offset="1" stop-color="#0d0a0c"/></linearGradient>
+          </defs>
+          <rect width="640" height="200" fill="url(#gb)"/>
+          <text x="36" y="50" fill="#E0BE4E" font-family="Cinzel,serif" font-size="11" letter-spacing="4">DYNASTY ORIGINS · BAN-PICK</text>
+          <text x="36" y="88" fill="#ECE4D4" font-family="'Be Vietnam Pro',sans-serif" font-size="24" font-weight="800">Cấm một tướng. Đoán một nước cờ.</text>
+          <text x="36" y="114" fill="#C7BEAC" font-family="'Be Vietnam Pro',sans-serif" font-size="14">Thắng bằng cái đầu — chiến thuật Tam Quốc thế hệ mới.</text>
+          <rect x="36" y="138" width="132" height="34" rx="17" fill="#D2412F"/>
+          <text x="102" y="160" text-anchor="middle" fill="#fff" font-family="'Be Vietnam Pro',sans-serif" font-size="13" font-weight="700">Chơi ngay →</text>
+          <g>
+            <g transform="rotate(-6 466 81)"><rect x="440" y="46" width="52" height="70" rx="6" fill="#241f2b" stroke="#D2412F" stroke-width="2"/><line x1="446" y1="54" x2="486" y2="110" stroke="#D2412F" stroke-width="3"/></g>
+            <rect x="508" y="38" width="56" height="76" rx="6" fill="#241f2b" stroke="#C9A227" stroke-width="2"/>
+            <text x="536" y="86" text-anchor="middle" fill="#E0BE4E" font-size="26">趙</text>
+            <g transform="rotate(6 604 81)"><rect x="578" y="46" width="52" height="70" rx="6" fill="#241f2b" stroke="#3a3440"/><text x="604" y="90" text-anchor="middle" fill="#C7BEAC" font-size="22">諸</text></g>
+            <text x="535" y="142" text-anchor="middle" fill="#8B8474" font-family="monospace" font-size="9">BAN 1 · PICK 5</text>
+          </g>
+        </svg>
+        <div class="dc"><div class="dt">Concept ④ · Static banner "Ban 1 · Pick 5"</div><div class="dd">Banner ngang cho Meta feed / GDN / store listing — message một dòng, đọc được trong 1 giây.</div><div class="df">1200×628 · Meta/GDN · Persona ♟️ · A/B: đổi tướng bị cấm theo từng market</div></div>
+      </div>
+    </div>
+    <p class="cap">Mockup dựng bằng SVG để minh hoạ concept &amp; bố cục — art nhân vật là hình khối gốc (không dùng IP bản quyền). Bản production thật dùng art anime của game + danh tướng chính chủ.</p>
+
+    <h3 class="sub"><span class="dot"></span>4.5 — Quy trình test "SEA-first, JP/KR-second"</h3>
+    <ul class="clean">
+      <li><b>Test rẻ ở SEA</b> (PH/TH/MY): 6 trụ × 3 hook × format → đo IPM · CTR · hook-rate 3s · CPI.</li>
+      <li><b>Lọc winner theo D7 ROAS</b>, không chỉ CTR — creative "đẹp mà không nạp" bị loại (đây là cách né bẫy fake-ad).</li>
+      <li><b>Port package thắng sang JP/KR</b> với bản CG premium + VO bản địa — tiết kiệm chi phí test ở thị trường đắt.</li>
+      <li><b>Kill/Scale:</b> Kill nếu CPI &gt; 1.3× target sau ngưỡng spend đủ mẫu; Scale nếu ROAS7 creative ≥ blended target &amp; đủ significance (tránh small-sample illusion).</li>
+    </ul>
+  </div>
+</section>
+
+<!-- PHỤ LỤC -->
+<section style="border-bottom:none">
+  <div class="wrap">
+    <div class="chap-head"><span class="chap-num">PHỤ LỤC</span><div class="t"><span class="eyebrow">Đo lường &amp; Quản trị rủi ro</span><h2>Hệ đo &amp; <em>guardrail</em></h2></div></div>
+    <div class="grid2">
+      <div class="card reveal"><h4>Measurement stack</h4><ul class="clean" style="margin-top:8px"><li><b>MMP</b> (AppsFlyer/Adjust) — attribution đa kênh, cohort LTV, fraud guard.</li><li><b>iOS:</b> SKAN/AdAttributionKit + conversion-value schema theo revenue tier.</li><li><b>Store:</b> Google Play Console + App Store Connect — CVR, pre-reg, featuring.</li><li><b>BI:</b> ROAS0/1/7 theo market/OS/kênh/creative cập nhật ngày; cohort D1/D7 + payback.</li></ul></div>
+      <div class="card reveal"><h4>Risk register &amp; phản ứng</h4><ul class="clean" style="margin-top:8px"><li><b>PH kéo tụt ROAS/payback</b> → cap install, dồn T1/T2.</li><li><b>JP/KR CPI vượt trần</b> → siết ASA/tROAS, dựa creative đã validate ở SEA.</li><li><b>iOS signal loss</b> → tăng Android + modeled conversion, không đọc ROAS realtime.</li><li><b>Retention thủng gate</b> (D1&lt;40%) → dừng scale (lỗi sản phẩm, UA không mua được).</li><li><b>Creative fatigue</b> → refresh theo IPM giảm; pipeline luôn có biến thể dự phòng.</li></ul></div>
+    </div>
+    <div class="callout reveal" style="margin-top:26px"><span class="lbl">Một câu chốt</span><p>Với ngân sách vô hạn, kỷ luật không nằm ở chỗ tiêu bao nhiêu, mà ở chỗ <b>dừng đúng đường biên ROAS</b>. Kế hoạch đạt cả 3 KPI (70K pre-reg · 300K installs · ROAS7 48% · payback ~M2 ở tier value) với <b>~$960K chi tiêu hiệu quả</b> (cộng ~$15K tech-launch PH trước đó), và để lại một <b>playbook go-global lặp lại được</b> cho Gamota.</p></div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div class="seal cinzel">終</div>
+    <p style="color:var(--bone-2);font-size:14px;max-width:560px;margin:0 auto 14px">Dynasty Origins · UA Launch Plan v3 — bài test UA Performance, Gamota 2026.</p>
+    <p class="src">Nguồn benchmark &amp; recon: Liftoff/Statista 2025 (CPI by genre) · adjoe APAC 2025 (CPI JP/KR) · Admiral Media 2025 (CPI/ROAS/retention) · Sensor Tower SEA Q1 2025 · AppTweak/AppFollow 2025–26 (store CVR/pre-reg) · Segwise 2026 (Strategy 21.4% IAP rev) · PocketGamer/FreeGameRank/42matters 2025–26 (grossing JP/KR) · Udonis/Lancaric/Sagum 2025–26 (SLG creative teardown) · Google Play (少年三国志 franchise) · BBGame official site (三國志王戰 「不開荒·不鎖將·不重置」) · 36Kr Japan / Sensor Tower (三國志·戦略版 vượt $1B doanh thu). Con số CPI/ARPU là benchmark best-in-class có giả định — thay bằng data nội bộ Gamota khi triển khai thật.</p>
+  </div>
+</footer>
+
+<script>
+  (function(){
+    if(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}});},{threshold:.1});
+    document.querySelectorAll('.reveal').forEach(function(el){io.observe(el);});
+  })();
+</script>
+</body>
+</html>
